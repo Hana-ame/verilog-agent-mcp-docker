@@ -1,0 +1,27 @@
+{
+  "$schema": "https://pi.dev/schemas/mcp.schema.json",
+  "mcpServers": {
+    "corvidex-mcp": {
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm",
+        "-v", "/ABS/PATH/TO/YOUR/RTL_PROJECT:/workspace",
+        "-v", "corvidex-data:/root/.local/share",
+        "-v", "corvidex-cache:/root/.cache",
+        "verilog-agent-mcp:latest"
+      ],
+      "description": "RTL/Verilog/SystemVerilog + docs semantic RAG and symbol search"
+    },
+    "fpga-toolbox-slim": {
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm",
+        "--entrypoint", "python3",
+        "-v", "/ABS/PATH/TO/YOUR/RTL_PROJECT:/workspace",
+        "verilog-agent-mcp:latest",
+        "-m", "toolbox_ext.slim_mcp_server"
+      ],
+      "description": "Allowlisted 5-tool structural analyzer: resolve_deps, extract_interfaces, classify_buses, classify_registers, classify_fifos"
+    }
+  }
+}

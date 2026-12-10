@@ -1,0 +1,19 @@
+services:
+  verilog-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        INSTALL_MODE: ${INSTALL_MODE:-online}
+        INSTALL_PI: ${INSTALL_PI:-false}
+    image: verilog-agent-mcp:latest
+    stdin_open: true
+    tty: false
+    volumes:
+      - ${RTL_PROJECT_DIR:-./sample_rtl}:/workspace
+      - corvidex-data:/root/.local/share
+      - corvidex-cache:/root/.cache
+
+volumes:
+  corvidex-data:
+  corvidex-cache:

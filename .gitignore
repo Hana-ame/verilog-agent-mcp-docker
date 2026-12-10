@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+offline_bundle/*.tar.gz
+.DS_Store
+*.log
