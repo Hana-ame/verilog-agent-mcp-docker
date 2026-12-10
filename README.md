@@ -2,7 +2,7 @@
 
 专为 **Pi Coding Agent** 打造的轻量、零权责冲突 **Verilog / SystemVerilog Docker MCP 仓库**，支持**在线构建**、**脚本导出离线包构建**，以及**可选容器内置 Pi**。
 
-本仓库**不包含**任何 `fpga_toolbox` 源码补丁或分类器实现，仅负责镜像构建、离线导出和纯白名单 MCP 接口封装（`slim_mcp/server.py`）。
+本仓库**不包含**任何分类器实现代码，仅负责镜像构建、离线导出和纯白名单 MCP 接口封装（`slim_mcp/server.py`）；3 个 `classify_*` 工具的实现以独立补丁形式随仓库提供：`patches/fpga_toolbox-rtl-classifier.patch`。
 
 ## 架构分工
 
@@ -14,9 +14,11 @@
 
 ```bash
 cd /path/to/your/fpga_toolbox
-git apply /path/to/fpga_toolbox-rtl-classifier.patch
+git apply /path/to/verilog-agent-mcp-docker/patches/fpga_toolbox-rtl-classifier.patch
 git commit -am "feat(rtl): add classify_buses, classify_registers, classify_fifos"
 ```
+
+补丁在 upstream `main`（`78ab2fa`）上 `git apply --check` 干净通过：新增 `fpga_toolbox/rtl/rtl_classifier.py`，并在 `fpga_toolbox/registry.py` 的 `TOOL_REGISTRY` 中注册 3 个分类器，注册表从 32 项增至 35 项。
 
 ## 一、在线构建
 
