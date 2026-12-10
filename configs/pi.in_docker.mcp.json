@@ -7,7 +7,7 @@
     },
     "fpga-toolbox-slim": {
       "command": "python3",
-      "args": ["-m", "toolbox_ext.slim_mcp_server"],
+      "args": ["-m", "slim_mcp.server"],
       "description": "Allowlisted 5-tool structural analyzer: resolve_deps, extract_interfaces, classify_buses, classify_registers, classify_fifos"
     }
   }

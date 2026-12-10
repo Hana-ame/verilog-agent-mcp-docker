@@ -17,9 +17,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
-# 2. Copy extension code and optional offline bundle directory
+# 2. Copy pure slim_mcp allowlist interface, Pi configs, and optional offline bundle
 WORKDIR /opt/verilog_ext
-COPY toolbox_ext/ /opt/verilog_ext/toolbox_ext/
+COPY slim_mcp/ /opt/verilog_ext/slim_mcp/
 COPY configs/ /opt/verilog_ext/configs/
 COPY offline_bundle/ /opt/offline_bundle/
 
@@ -37,7 +37,7 @@ RUN if [ "$INSTALL_MODE" = "offline" ]; then \
             tar -xzf /opt/offline_bundle/models_cache.tar.gz -C /root/.cache; \
         fi; \
     else \
-        echo "==> [ONLINE MODE] Installing corvidex-mcp and cloning fpga_toolbox" && \
+        echo "==> [ONLINE MODE] Installing corvidex-mcp and cloning fpga_toolbox (${FPGA_TOOLBOX_REPO} @ ${FPGA_TOOLBOX_REF})" && \
         pip install --no-cache-dir corvidex-mcp pyyaml && \
         git clone --depth 1 --branch "${FPGA_TOOLBOX_REF}" "${FPGA_TOOLBOX_REPO}" /opt/fpga_toolbox && \
         pip install --no-cache-dir --no-deps /opt/fpga_toolbox; \
@@ -63,5 +63,5 @@ RUN rm -rf /opt/offline_bundle
 
 WORKDIR /workspace
 
-# Default entrypoint runs corvidex-mcp; override entrypoint to launch fpga-toolbox-slim or pi
+# Default entrypoint runs corvidex-mcp; override entrypoint to launch slim_mcp.server or pi
 ENTRYPOINT ["corvidex-mcp"]

@@ -19,7 +19,7 @@
         "--entrypoint", "python3",
         "-v", "/ABS/PATH/TO/YOUR/RTL_PROJECT:/workspace",
         "verilog-agent-mcp:latest",
-        "-m", "toolbox_ext.slim_mcp_server"
+        "-m", "slim_mcp.server"
       ],
       "description": "Allowlisted 5-tool structural analyzer: resolve_deps, extract_interfaces, classify_buses, classify_registers, classify_fifos"
     }
